@@ -1,0 +1,145 @@
+{
+  "name": "Minotaur: log a call and schedule a meeting",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "minotaur-call",
+        "responseMode": "lastNode"
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2814ee4b-ba18-4a89-867a-3c5fd1a9b639",
+      "name": "Webhook",
+      "webhookId": "22424c29-9189-4d04-98e3-1b5a7afdad4a"
+    },
+    {
+      "parameters": {
+        "resource": "user",
+        "operation": "getMany",
+        "excludeSelf": false
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "id": "bda4fcd9-ef62-45a2-a2f0-529159471181",
+      "name": "Get Users",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "call",
+        "operation": "create",
+        "fields": "={{ JSON.stringify({ contact_ids: [$('Webhook').first().json.body.contact_id], started_at: $('Webhook').first().json.body.started_at, ended_at: $('Webhook').first().json.body.ended_at, duration_seconds: Math.round((new Date($('Webhook').first().json.body.ended_at) - new Date($('Webhook').first().json.body.started_at)) / 1000), notes: $('Webhook').first().json.body.notes }) }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "2a5967a2-e2a2-49ce-a8cc-d9c0e1ace494",
+      "name": "Log Call",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "meeting",
+        "operation": "createForContact",
+        "parentId": "={{ $('Webhook').first().json.body.contact_id }}",
+        "fields": "={{ JSON.stringify({ assignee_id: $('Get Users').first().json.id, meeting_title: 'Follow-up', start_date: $('Webhook').first().json.body.meeting_start.slice(0, 10), start_time: $('Webhook').first().json.body.meeting_start, end_time: $('Webhook').first().json.body.meeting_end }) }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "id": "82ecbdf6-4edf-4c22-802e-4f53ae091d71",
+      "name": "Book Meeting",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "content": "**Call + meeting**\nPOST `/webhook/minotaur-call` with `contact_id`, `started_at`, `ended_at`, `notes`, `meeting_start`, `meeting_end`.\nRecords the call and books a follow-up meeting for the first user.",
+        "width": 520,
+        "height": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ],
+      "id": "42397bb2-8cc4-4093-acf1-db6d66e2890a",
+      "name": "Notes"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Users": {
+      "main": [
+        [
+          {
+            "node": "Log Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Call": {
+      "main": [
+        [
+          {
+            "node": "Book Meeting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

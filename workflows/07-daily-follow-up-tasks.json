@@ -1,0 +1,148 @@
+{
+  "name": "Minotaur: daily follow-up tasks for open opportunities",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f3a495b1-2973-4c3b-b9a2-52b7418f6568",
+      "name": "Schedule"
+    },
+    {
+      "parameters": {
+        "resource": "user",
+        "operation": "getMany",
+        "excludeSelf": false
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "id": "2f63a10e-ae4d-4fdd-9af4-53a8ad592358",
+      "name": "Get Users",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "list",
+        "returnAll": true,
+        "filters": "{}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "80a56f92-ac6d-49e9-8a45-a78996dada7c",
+      "name": "Get Opportunities",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "task",
+        "operation": "create",
+        "fields": "={{ JSON.stringify({ opportunity_id: $json.id, description: 'Follow up: ' + $json.name, assignee_id: $('Get Users').first().json.id, estimated_close_date: DateTime.now().plus({ days: 1 }).toISO() }) }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "id": "81d550a9-7fbd-4b99-b265-bba373dacd20",
+      "name": "Create Task",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "**Daily follow-ups**\nEvery day at 09:00 creates a follow-up task (due tomorrow) on each opportunity, assigned to the first user. Add an IF node to filter which opportunities need it.",
+        "width": 520,
+        "height": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ],
+      "id": "fdef040a-a500-46fa-bcf9-8fd70ed88a81",
+      "name": "Notes"
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Get Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Users": {
+      "main": [
+        [
+          {
+            "node": "Get Opportunities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Opportunities": {
+      "main": [
+        [
+          {
+            "node": "Create Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

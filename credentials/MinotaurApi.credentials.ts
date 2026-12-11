@@ -18,6 +18,13 @@ export class MinotaurApi implements ICredentialType {
 
 	properties: INodeProperties[] = [
 		{
+			displayName: 'Base URL',
+			name: 'baseUrl',
+			type: 'string',
+			default: 'https://api.minotaursales.io',
+			description: 'API host. Change it only to point to a test environment',
+		},
+		{
 			displayName: 'API Key',
 			name: 'apiKey',
 			type: 'string',
@@ -38,7 +45,7 @@ export class MinotaurApi implements ICredentialType {
 
 	test: ICredentialTestRequest = {
 		request: {
-			baseURL: 'https://api.minotaursales.io',
+			baseURL: '={{$credentials.baseUrl}}',
 			url: '/api/ext/ping',
 		},
 	};
