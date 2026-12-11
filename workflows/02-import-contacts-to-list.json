@@ -9,7 +9,7 @@
         0,
         0
       ],
-      "id": "babf88bb-1215-4132-8930-b7a357889b4f",
+      "id": "1a7e0074-275b-47b1-b0ab-7d5e1cbf1868",
       "name": "Manual Trigger"
     },
     {
@@ -22,7 +22,7 @@
         260,
         0
       ],
-      "id": "99d35ee4-d3e4-4453-9456-ec74441873f9",
+      "id": "f7780a42-129a-4ccd-a75c-032a205cee0c",
       "name": "Contacts to import"
     },
     {
@@ -37,7 +37,7 @@
         520,
         0
       ],
-      "id": "3757424d-2337-43d8-897c-544ca970409f",
+      "id": "054e0506-ccf4-4059-8675-6b8160fd5094",
       "name": "Upsert Contacts",
       "credentials": {
         "minotaurApi": {
@@ -61,7 +61,7 @@
         780,
         0
       ],
-      "id": "b3aae171-7538-498e-ae74-659ddd547ca7",
+      "id": "ab808302-6200-4d20-b9bb-0185429fd4a1",
       "name": "Create List",
       "credentials": {
         "minotaurApi": {
@@ -84,7 +84,7 @@
         1040,
         0
       ],
-      "id": "f9d16bc6-e0ad-4274-a272-aed39ff48007",
+      "id": "884684ae-fc07-416e-a080-fb5ebaa43ab9",
       "name": "Add Contacts to List",
       "credentials": {
         "minotaurApi": {
@@ -106,7 +106,7 @@
         0,
         -300
       ],
-      "id": "2acd8839-f5aa-4ca7-b193-67e1506cd4ea",
+      "id": "9bbd8606-ad2f-419d-9794-e7b0f5f4d3f2",
       "name": "Notes"
     }
   ],

@@ -9,7 +9,7 @@
         0,
         0
       ],
-      "id": "ef6ba7de-96c6-4899-98c0-76a392cb7c10",
+      "id": "b4d625f1-0edc-4eaa-a20e-a88f642e389d",
       "name": "Manual Trigger"
     },
     {
@@ -22,7 +22,7 @@
         260,
         0
       ],
-      "id": "c199fe75-de61-46e2-b7da-0d371d21c89f",
+      "id": "fe5dc5f4-6d91-452b-90bd-865b1b74c468",
       "name": "Settings"
     },
     {
@@ -39,7 +39,7 @@
         520,
         0
       ],
-      "id": "934c580e-d826-4f62-a59d-859c393dca09",
+      "id": "e81131d1-4fb1-481a-853b-da5c07ad2585",
       "name": "Find List",
       "credentials": {
         "minotaurApi": {
@@ -61,7 +61,7 @@
         780,
         0
       ],
-      "id": "8061c778-3365-4b96-8dea-cbe3f1f1812f",
+      "id": "4fdfd5c2-c37b-4198-8986-0351d8f15d08",
       "name": "Get Users",
       "credentials": {
         "minotaurApi": {
@@ -80,7 +80,7 @@
         1040,
         0
       ],
-      "id": "146b646a-c8dc-4a82-80da-c38d3f45ecc7",
+      "id": "54db4ebc-369c-4194-83b0-08fd77953e5f",
       "name": "Pick User"
     },
     {
@@ -97,7 +97,7 @@
         1300,
         0
       ],
-      "id": "620e853f-5be5-41d8-9421-8d39d2071e7c",
+      "id": "52fbbd7f-8bc8-449c-805d-0ba914cc3434",
       "name": "List Contacts",
       "credentials": {
         "minotaurApi": {
@@ -116,7 +116,7 @@
         1560,
         0
       ],
-      "id": "a0c8b02c-4edd-411d-9198-a487bdd07051",
+      "id": "ec535897-b1bf-4a3e-a647-2a1c69ef26ee",
       "name": "Contact IDs"
     },
     {
@@ -132,7 +132,7 @@
         1820,
         0
       ],
-      "id": "529b5bb5-1fca-4308-a1ff-09dfd5df14e4",
+      "id": "d36cac6e-c058-494c-a67d-8eb92aa411a7",
       "name": "Assign Contacts",
       "credentials": {
         "minotaurApi": {
@@ -154,7 +154,7 @@
         0,
         -300
       ],
-      "id": "d886b75e-bdd1-49a6-a638-32e245cf7cca",
+      "id": "1cabc969-a965-455c-b4e7-fe4e60782d92",
       "name": "Notes"
     }
   ],

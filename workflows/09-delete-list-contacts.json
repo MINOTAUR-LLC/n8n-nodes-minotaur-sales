@@ -9,7 +9,7 @@
         0,
         0
       ],
-      "id": "3f272486-d39b-4787-91e1-83457bb08590",
+      "id": "d9b2dd04-2b1c-407a-9614-8f4550bab21f",
       "name": "Manual Trigger"
     },
     {
@@ -22,7 +22,7 @@
         260,
         0
       ],
-      "id": "659a9785-157a-44d1-b7fd-2ec6afdaeacc",
+      "id": "b5a5b995-e1e5-4322-9123-b23e1569b50c",
       "name": "List name"
     },
     {
@@ -39,7 +39,7 @@
         520,
         0
       ],
-      "id": "40adbfe5-763d-46f2-a601-aaa76b57aaaa",
+      "id": "8a8aa790-ab50-4460-819e-88dd1890df1a",
       "name": "Find List",
       "credentials": {
         "minotaurApi": {
@@ -63,7 +63,7 @@
         780,
         0
       ],
-      "id": "e7642a01-d5b2-4340-944b-6aa6bc25d247",
+      "id": "79fcff17-a1b8-4113-b1a9-8b59640cc706",
       "name": "List Contacts",
       "credentials": {
         "minotaurApi": {
@@ -82,7 +82,7 @@
         1040,
         0
       ],
-      "id": "ff0da988-84c6-44f3-b903-aabcd346c960",
+      "id": "88e80398-8e98-4d32-a88e-96bf6ee4552c",
       "name": "Contact IDs"
     },
     {
@@ -97,7 +97,7 @@
         1300,
         0
       ],
-      "id": "e36e2d37-c185-413b-836e-0e1f0c55daec",
+      "id": "9782c249-07b7-4803-8109-23572ddc8c68",
       "name": "Delete Contacts",
       "credentials": {
         "minotaurApi": {
@@ -119,7 +119,7 @@
         0,
         -300
       ],
-      "id": "863e8b45-570f-47e8-8402-7f3ca71f5b2f",
+      "id": "49685250-09b7-44eb-8f30-16a1476eda04",
       "name": "Notes"
     }
   ],

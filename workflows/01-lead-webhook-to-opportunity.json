@@ -13,9 +13,9 @@
         0,
         0
       ],
-      "id": "f859d9d1-f7c4-4fd3-8b84-7c8950c03cd0",
+      "id": "1a5c5428-961a-452b-bf7f-0788b8102970",
       "name": "Webhook",
-      "webhookId": "5f83af0a-ca9d-45e1-8c0b-21f1479951c3"
+      "webhookId": "40a14a1c-038e-49f8-a2e5-75c5e25f1b2a"
     },
     {
       "parameters": {
@@ -28,7 +28,7 @@
         260,
         0
       ],
-      "id": "dbaeedf0-e179-4cc7-8ef7-ad6f5a15a964",
+      "id": "88f00b36-c269-4008-a4a6-b4100e8851bb",
       "name": "Get Pipelines",
       "credentials": {
         "minotaurApi": {
@@ -52,7 +52,7 @@
         520,
         0
       ],
-      "id": "35717655-40bb-47b9-bfd6-80e37f2a39f6",
+      "id": "3e63ea6d-be9b-45ec-8a51-e6c8450cbb5e",
       "name": "Get Stages",
       "credentials": {
         "minotaurApi": {
@@ -74,7 +74,7 @@
         780,
         0
       ],
-      "id": "0131fe22-519e-4c13-b6bf-d668fd9eba37",
+      "id": "27377a92-dc1c-41c8-a005-8a5df3a70ec3",
       "name": "Get Users",
       "credentials": {
         "minotaurApi": {
@@ -96,7 +96,7 @@
         1040,
         0
       ],
-      "id": "0d4ddd68-882a-4039-a740-369ba3bb168f",
+      "id": "5ec6fbf4-115f-4e4a-a208-aa6a77d301c2",
       "name": "Upsert Contact",
       "credentials": {
         "minotaurApi": {
@@ -118,7 +118,7 @@
         1300,
         0
       ],
-      "id": "35cfe412-2968-499a-9aa7-ae6dd3a3ab50",
+      "id": "54ae3ab5-f7e1-4283-a5e5-13bdec89e655",
       "name": "Create Opportunity",
       "credentials": {
         "minotaurApi": {
@@ -140,7 +140,7 @@
         1560,
         0
       ],
-      "id": "f4db6f46-d846-4ba8-8e99-fe498dabacbb",
+      "id": "de5447ff-5a0e-47fd-b73e-7e83bb2dfb8b",
       "name": "Add Note",
       "credentials": {
         "minotaurApi": {
@@ -162,7 +162,7 @@
         0,
         -300
       ],
-      "id": "263f772d-9129-494d-8513-f57fb7b3a3e0",
+      "id": "98dedbe2-64a5-48d0-a085-0b19e9883c72",
       "name": "Notes"
     }
   ],

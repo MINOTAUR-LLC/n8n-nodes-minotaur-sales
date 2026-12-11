@@ -9,7 +9,7 @@
         0,
         0
       ],
-      "id": "9044147c-d574-4ddc-9d56-bec9e8802582",
+      "id": "76bc8fe9-d34b-45de-9d9c-0ca083107eb3",
       "name": "Manual Trigger"
     },
     {
@@ -23,7 +23,7 @@
         260,
         0
       ],
-      "id": "201c6453-4022-438a-9e28-6aab3f24bc3f",
+      "id": "d846e064-a4cb-491a-a302-abbc1a49ab46",
       "name": "Customer Summary",
       "credentials": {
         "minotaurApi": {
@@ -45,7 +45,7 @@
         520,
         0
       ],
-      "id": "08124560-9488-4820-9d02-be8caaed8720",
+      "id": "f7d30c59-241f-44b3-834c-88e51b981597",
       "name": "Contact Metadata",
       "credentials": {
         "minotaurApi": {
@@ -67,7 +67,7 @@
         780,
         0
       ],
-      "id": "42db2207-42e6-4f49-8ace-61c9c72745d0",
+      "id": "76d7f18d-4507-47c0-936f-3f506110df90",
       "name": "Company Metadata",
       "credentials": {
         "minotaurApi": {
@@ -87,7 +87,7 @@
         1040,
         0
       ],
-      "id": "53752fd4-3e78-4ef6-b9f3-c02ef332fb45",
+      "id": "87e27482-b8b4-4870-8fd0-1deb82310c8f",
       "name": "Report"
     },
     {
@@ -102,7 +102,7 @@
         0,
         -300
       ],
-      "id": "3348ca5d-119d-4e47-9ad0-3da0ab1c619b",
+      "id": "94889c96-8fec-40fb-af8a-803e60d3cb79",
       "name": "Notes"
     }
   ],

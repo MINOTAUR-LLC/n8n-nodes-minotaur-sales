@@ -21,7 +21,7 @@
         0,
         0
       ],
-      "id": "c536c81c-d1eb-49dc-99a5-e625dee82340",
+      "id": "40604e8f-1d21-4b2d-b3a1-efe46966215e",
       "name": "Schedule"
     },
     {
@@ -35,7 +35,7 @@
         260,
         0
       ],
-      "id": "8e5e55b4-dba1-4452-8a2e-c76bf3cbb76d",
+      "id": "3e5fb10a-d43e-43e5-955b-fdc0bd66436e",
       "name": "Get Pipelines",
       "credentials": {
         "minotaurApi": {
@@ -59,7 +59,7 @@
         520,
         0
       ],
-      "id": "ee6f9837-a1ff-4876-b71f-80e6cbc9bc76",
+      "id": "bf1fe739-9017-4a83-b7f0-aac044afd02f",
       "name": "Get Stages",
       "credentials": {
         "minotaurApi": {
@@ -81,7 +81,7 @@
         780,
         0
       ],
-      "id": "043e7dcc-228a-49c5-a8f3-ba07d82a576b",
+      "id": "7c7d25c6-8418-4bac-9586-575ed717a8da",
       "name": "Get Opportunities",
       "credentials": {
         "minotaurApi": {
@@ -101,7 +101,7 @@
         1040,
         0
       ],
-      "id": "b60583f9-c430-450c-878a-69e2d15006a1",
+      "id": "8e6ea055-0031-4b94-8c10-3b4864848761",
       "name": "Summarize"
     },
     {
@@ -116,7 +116,7 @@
         0,
         -300
       ],
-      "id": "8458119b-dd12-4a69-a3e2-5665097b1149",
+      "id": "8ecce2a5-f1ad-44e3-baf8-3631ca5c2724",
       "name": "Notes"
     }
   ],
