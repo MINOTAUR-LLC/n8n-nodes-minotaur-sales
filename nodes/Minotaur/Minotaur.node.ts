@@ -67,7 +67,6 @@ export class Minotaur implements INodeType {
 	}
 }
 
-/** The API describes failures in its body (e.g. "Allowed page sizes are: 10, 25, 50, 100"); n8n only shows a generic HTTP message. */
 function apiErrorMessage(error: unknown): string {
 	const e = error as {
 		message?: string;

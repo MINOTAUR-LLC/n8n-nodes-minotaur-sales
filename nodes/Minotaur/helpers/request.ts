@@ -17,7 +17,6 @@ export interface RequestOptions {
 	qs?: IDataObject;
 }
 
-/** Remove trailing slashes so `baseUrl + path` never produces `//`. */
 export function normalizeBaseUrl(baseUrl: string | undefined): string {
 	return (baseUrl || DEFAULT_BASE_URL).trim().replace(/\/+$/, '');
 }
@@ -39,7 +38,6 @@ export async function minotaurRequest(
 	return ctx.helpers.httpRequestWithAuthentication.call(ctx, 'minotaurApi', request);
 }
 
-/** Split a comma/newline separated string into trimmed, non-empty values. */
 export function splitList(value: unknown): string[] {
 	if (Array.isArray(value)) return value.map((v) => String(v).trim()).filter(Boolean);
 	if (typeof value !== 'string') return [];
@@ -49,7 +47,6 @@ export function splitList(value: unknown): string[] {
 		.filter(Boolean);
 }
 
-/** Build `{ field: string[] }` from string parameters, omitting empty ones. */
 export function buildListFilters(ctx: ApiContext, i: number, fields: string[]): IDataObject {
 	const filters: IDataObject = {};
 	for (const field of fields) {
@@ -59,7 +56,6 @@ export function buildListFilters(ctx: ApiContext, i: number, fields: string[]): 
 	return filters;
 }
 
-/** Parse a JSON parameter (object) and fail with a clear message. */
 export function parseJsonObject(ctx: ApiContext, i: number, name: string): IDataObject {
 	const raw = ctx.getNodeParameter(name, i, {}) as unknown;
 	if (raw === '' || raw === undefined || raw === null) return {};
@@ -79,7 +75,6 @@ export function parseJsonObject(ctx: ApiContext, i: number, name: string): IData
 	return value as IDataObject;
 }
 
-/** Parse a JSON parameter that must be a non-empty array. */
 export function parseJsonArray(ctx: ApiContext, i: number, name: string): IDataObject[] {
 	const raw = ctx.getNodeParameter(name, i, []) as unknown;
 	let value = raw;
@@ -98,10 +93,6 @@ export function parseJsonArray(ctx: ApiContext, i: number, name: string): IDataO
 	return value as IDataObject[];
 }
 
-/**
- * POST a paginated list endpoint. With `returnAll` it walks pages of PAGE_SIZE
- * until a short page is returned; otherwise it sends a single page of `limit`.
- */
 export async function listPaginated(
 	ctx: ApiContext,
 	i: number,
@@ -109,7 +100,6 @@ export async function listPaginated(
 	body: IDataObject,
 	paginateKey: string | null = 'paginate',
 ): Promise<unknown[]> {
-	// `null` puts page/limit at the body root (used by /list-contact/list).
 	const withPage = (page: number, limit: number): IDataObject =>
 		paginateKey === null ? { ...body, page, limit } : { ...body, [paginateKey]: { page, limit } };
 

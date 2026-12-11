@@ -4,7 +4,6 @@ import { mockContext } from './helpers';
 
 describe('operations that already existed keep working', () => {
 	it('contact list: same operation value, endpoint and paginate body as v0.2.5', async () => {
-		// Params exactly as an already saved v0.2.5 workflow stores them (no returnAll).
 		const { ctx, requests } = mockContext({
 			limit: 50,
 			location_locality: '',

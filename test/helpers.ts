@@ -8,10 +8,6 @@ export interface RecordedRequest {
 	qs?: any;
 }
 
-/**
- * Minimal IExecuteFunctions double: parameters come from `params`, every HTTP
- * call is recorded and answered by `respond`.
- */
 export function mockContext(
 	params: Record<string, unknown>,
 	respond: (req: RecordedRequest) => unknown = () => ({ success: true }),

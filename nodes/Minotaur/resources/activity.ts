@@ -13,7 +13,6 @@ interface ActivityConfig {
 	plural: string;
 	path: string;
 	createExample: string;
-	/** Parent entity used by the list and create operations. */
 	listBy: { value: string; name: string; path: (id: string) => string; param: string }[];
 	extra?: Operation[];
 }
@@ -212,7 +211,6 @@ const meetingBase = buildActivity({
 	listBy: [],
 });
 
-// Meetings are created per contact or per opportunity, and listed per contact with GET.
 export const meeting: Resource = {
 	...meetingBase,
 	operations: [

@@ -8,14 +8,11 @@ import type {
 import { toArray } from './request';
 
 export interface Operation {
-	/** Operation value stored in the workflow (never rename once published). */
 	value: string;
 	name: string;
 	action: string;
 	description: string;
-	/** Parameters shown only for this resource + operation. */
 	properties: INodeProperties[];
-	/** Returns the raw API response; arrays become one item per element. */
 	run: (this: IExecuteFunctions, i: number) => Promise<unknown>;
 }
 
@@ -68,7 +65,6 @@ export function toExecutionData(response: unknown, i: number): INodeExecutionDat
 	}));
 }
 
-// Reusable parameter definitions -------------------------------------------------
 
 export const idParam = (displayName: string, name = 'id'): INodeProperties => ({
 	displayName,

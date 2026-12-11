@@ -51,7 +51,6 @@ const getFilters: Operation = {
 	},
 };
 
-// The metadata endpoint only needs totals but still validates the page size: 10 is the smallest allowed.
 const METADATA_PAGE_SIZE = 10;
 
 const getMetadata: Operation = {
