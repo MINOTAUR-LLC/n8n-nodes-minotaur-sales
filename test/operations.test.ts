@@ -360,7 +360,7 @@ const cases: Record<string, Case[]> = {
 			params: { filters: '{"job_title":["CTO"]}', all_contacts: false },
 			method: 'POST',
 			path: '/prospect/metadata',
-			body: { filters: { job_title: ['CTO'] }, paginate: { page: 1, limit: 1 }, all_contacts: false },
+			body: { filters: { job_title: ['CTO'] }, paginate: { page: 1, limit: 10 }, all_contacts: false },
 		},
 		{
 			op: 'list',

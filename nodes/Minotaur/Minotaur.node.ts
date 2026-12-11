@@ -50,16 +50,32 @@ export class Minotaur implements INodeType {
 				returnData.push(...toExecutionData(response, i));
 			} catch (error) {
 				if (this.continueOnFail()) {
-					returnData.push({ json: { error: error.message }, pairedItem: { item: i } });
+					returnData.push({ json: { error: apiErrorMessage(error) }, pairedItem: { item: i } });
 					continue;
 				}
 				if (error instanceof NodeOperationError) {
 					throw new NodeOperationError(this.getNode(), error.message, { itemIndex: i });
 				}
-				throw new NodeApiError(this.getNode(), error as JsonObject, { itemIndex: i });
+				throw new NodeApiError(this.getNode(), error as JsonObject, {
+					itemIndex: i,
+					message: apiErrorMessage(error),
+				});
 			}
 		}
 
 		return [returnData];
 	}
+}
+
+/** The API describes failures in its body (e.g. "Allowed page sizes are: 10, 25, 50, 100"); n8n only shows a generic HTTP message. */
+function apiErrorMessage(error: unknown): string {
+	const e = error as {
+		message?: string;
+		description?: string;
+		response?: { body?: { description?: string; title?: string; message?: string } };
+		cause?: { response?: { data?: { description?: string; title?: string; message?: string } } };
+	};
+	const body = e.response?.body ?? e.cause?.response?.data;
+	const detail = body?.description ?? body?.message ?? e.description;
+	return detail ? `${e.message ?? 'Request failed'}: ${detail}` : (e.message ?? 'Request failed');
 }

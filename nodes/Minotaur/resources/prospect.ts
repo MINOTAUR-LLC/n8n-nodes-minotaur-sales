@@ -51,6 +51,9 @@ const getFilters: Operation = {
 	},
 };
 
+// The metadata endpoint only needs totals but still validates the page size: 10 is the smallest allowed.
+const METADATA_PAGE_SIZE = 10;
+
 const getMetadata: Operation = {
 	value: 'getMetadata',
 	name: 'Get Metadata',
@@ -61,7 +64,7 @@ const getMetadata: Operation = {
 		return minotaurRequest(this, 'POST', '/prospect/metadata', {
 			body: {
 				filters: parseJsonObject(this, i, 'filters'),
-				paginate: { page: 1, limit: 1 },
+				paginate: { page: 1, limit: METADATA_PAGE_SIZE },
 				all_contacts: this.getNodeParameter('all_contacts', i) as boolean,
 			},
 		});
