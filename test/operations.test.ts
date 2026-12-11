@@ -383,8 +383,11 @@ describe('operation request mapping', () => {
 				expect(requests).toHaveLength(1);
 				expect(requests[0].method).toBe(c.method);
 				expect(requests[0].url).toBe(`${BASE}${c.path}`);
-				if (c.body === undefined) expect(requests[0].body).toBeUndefined();
-				else expect(requests[0].body).toEqual(c.body);
+				if (c.body === undefined) {
+					expect(requests[0].body).toBeUndefined();
+				} else {
+					expect(requests[0].body).toEqual(c.body);
+				}
 			});
 		});
 	}

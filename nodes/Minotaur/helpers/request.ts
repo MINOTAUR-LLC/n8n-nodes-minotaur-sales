@@ -33,14 +33,22 @@ export async function minotaurRequest(
 		url: `${normalizeBaseUrl(credentials.baseUrl as string | undefined)}${API_PREFIX}${path}`,
 		json: true,
 	};
-	if (options.body !== undefined) request.body = options.body;
-	if (options.qs !== undefined) request.qs = options.qs;
+	if (options.body !== undefined) {
+		request.body = options.body;
+	}
+	if (options.qs !== undefined) {
+		request.qs = options.qs;
+	}
 	return ctx.helpers.httpRequestWithAuthentication.call(ctx, 'minotaurApi', request);
 }
 
 export function splitList(value: unknown): string[] {
-	if (Array.isArray(value)) return value.map((v) => String(v).trim()).filter(Boolean);
-	if (typeof value !== 'string') return [];
+	if (Array.isArray(value)) {
+		return value.map((v) => String(v).trim()).filter(Boolean);
+	}
+	if (typeof value !== 'string') {
+		return [];
+	}
 	return value
 		.split(/[,\n]/)
 		.map((v) => v.trim())
@@ -51,14 +59,18 @@ export function buildListFilters(ctx: ApiContext, i: number, fields: string[]): 
 	const filters: IDataObject = {};
 	for (const field of fields) {
 		const values = splitList(ctx.getNodeParameter(field, i, ''));
-		if (values.length > 0) filters[field] = values;
+		if (values.length > 0) {
+			filters[field] = values;
+		}
 	}
 	return filters;
 }
 
 export function parseJsonObject(ctx: ApiContext, i: number, name: string): IDataObject {
 	const raw = ctx.getNodeParameter(name, i, {}) as unknown;
-	if (raw === '' || raw === undefined || raw === null) return {};
+	if (raw === '' || raw === undefined || raw === null) {
+		return {};
+	}
 	let value = raw;
 	if (typeof raw === 'string') {
 		try {
@@ -120,16 +132,22 @@ export async function listPaginated(
 			}),
 		);
 		all.push(...response);
-		if (response.length < PAGE_SIZE) break;
+		if (response.length < PAGE_SIZE) {
+			break;
+		}
 	}
 	return all;
 }
 
 export function toArray(response: unknown): unknown[] {
-	if (Array.isArray(response)) return response;
+	if (Array.isArray(response)) {
+		return response;
+	}
 	if (response && typeof response === 'object') {
 		const data = (response as IDataObject).data;
-		if (Array.isArray(data)) return data;
+		if (Array.isArray(data)) {
+			return data;
+		}
 		return [response];
 	}
 	return response === undefined || response === null ? [] : [response];
