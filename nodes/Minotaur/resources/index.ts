@@ -34,6 +34,7 @@ export const properties: INodeProperties[] = [
 		type: 'options',
 		noDataExpression: true,
 		options: resources.map((r) => ({ name: r.name, value: r.value })),
+		// eslint-disable-next-line n8n-nodes-base/node-param-default-wrong-for-options -- options are built from `resources`, the lint cannot see 'contact' among them
 		default: 'contact',
 	},
 	...resources.flatMap(buildResourceProperties),
