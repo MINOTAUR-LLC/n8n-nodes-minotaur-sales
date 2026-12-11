@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-minotaur-sales",
+	"node": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Data & Storage", "Sales"],
