@@ -1,0 +1,190 @@
+{
+  "name": "Minotaur: delete all contacts of a list",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3f272486-d39b-4787-91e1-83457bb08590",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { name: 'Obsolete list' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "659a9785-157a-44d1-b7fd-2ec6afdaeacc",
+      "name": "List name"
+    },
+    {
+      "parameters": {
+        "resource": "list",
+        "operation": "getMany",
+        "returnAll": false,
+        "limit": 10,
+        "name": "={{ $('List name').first().json.name }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "40adbfe5-763d-46f2-a601-aaa76b57aaaa",
+      "name": "Find List",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "list",
+        "operation": "getContacts",
+        "id": "={{ $('Find List').first().json.id }}",
+        "returnAll": true,
+        "additionalFilters": "{}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "id": "e7642a01-d5b2-4340-944b-6aa6bc25d247",
+      "name": "List Contacts",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { ids: $input.all().map((i) => i.json.contact_id).slice(0, 500).join(',') } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "ff0da988-84c6-44f3-b903-aabcd346c960",
+      "name": "Contact IDs"
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "bulkDelete",
+        "ids": "={{ $('Contact IDs').first().json.ids }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        0
+      ],
+      "id": "e36e2d37-c185-413b-836e-0e1f0c55daec",
+      "name": "Delete Contacts",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "content": "**Delete contacts of a list**\n⚠ Destructive. Set \"List name\"; the contacts (and their notes) are deleted. Run the first nodes alone to preview what will be removed.",
+        "width": 520,
+        "height": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ],
+      "id": "863e8b45-570f-47e8-8402-7f3ca71f5b2f",
+      "name": "Notes"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "List name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List name": {
+      "main": [
+        [
+          {
+            "node": "Find List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find List": {
+      "main": [
+        [
+          {
+            "node": "List Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Contacts": {
+      "main": [
+        [
+          {
+            "node": "Contact IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact IDs": {
+      "main": [
+        [
+          {
+            "node": "Delete Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

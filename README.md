@@ -40,7 +40,23 @@ Notes:
 
 * **List → Verify Contacts** starts email verification for the pending contacts of a list and **consumes credits**.
 * Payments, credit purchases, users and invitations, authentication and backoffice endpoints are intentionally **not** exposed.
-* Operations that depend on API changes not yet released (for example removing, copying or moving contacts between lists, bulk contact operations, moving or closing opportunities, CRM activities, and listing users) will be added once they are available in the public API.
+
+## Example workflows
+
+Importable workflows live in [`workflows/`](workflows). In n8n use **Import from file**, then select your *Minotaur API* credential on each Minotaur node.
+
+| File | What it does |
+|---|---|
+| `01-lead-webhook-to-opportunity` | Webhook lead → upsert contact → opportunity in the first stage → note |
+| `02-import-contacts-to-list` | Bulk upsert contacts → create a list → add them to it |
+| `03-verify-list-emails` | Find a list by name → verify its emails (consumes credits) |
+| `04-assign-list-to-user` | Reassign every contact of a list to a user |
+| `05-weekly-pipeline-report` | Weekly count and value of opportunities per stage |
+| `06-advance-opportunity` | Webhook → move an opportunity to a stage by name → note |
+| `07-daily-follow-up-tasks` | Daily follow-up task for each opportunity |
+| `08-log-call-and-meeting` | Webhook → log a call → book a follow-up meeting |
+| `09-delete-list-contacts` | Delete all contacts of a list (destructive) |
+| `10-account-health-check` | Account summary plus contact and company totals |
 
 ## Credentials
 

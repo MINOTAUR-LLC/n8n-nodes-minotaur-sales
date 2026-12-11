@@ -1,0 +1,176 @@
+{
+  "name": "Minotaur: weekly pipeline report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c536c81c-d1eb-49dc-99a5-e625dee82340",
+      "name": "Schedule"
+    },
+    {
+      "parameters": {
+        "resource": "pipeline",
+        "operation": "getMany"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "id": "8e5e55b4-dba1-4452-8a2e-c76bf3cbb76d",
+      "name": "Get Pipelines",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "pipeline",
+        "operation": "listStages",
+        "pipeline_id": "={{ $('Get Pipelines').first().json.id }}",
+        "returnAll": false,
+        "limit": 10
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "ee6f9837-a1ff-4876-b71f-80e6cbc9bc76",
+      "name": "Get Stages",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "list",
+        "returnAll": true,
+        "filters": "{}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "id": "043e7dcc-228a-49c5-a8f3-ba07d82a576b",
+      "name": "Get Opportunities",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const stages = $('Get Stages').all().map((i) => i.json);\nconst opps = $('Get Opportunities').all().map((i) => i.json);\nreturn stages.map((s) => {\n  const inStage = opps.filter((o) => o.stage_id === s.id || o.stage?.id === s.id);\n  return { json: { stage: s.name, opportunities: inStage.length, value: inStage.reduce((t, o) => t + Number(o.price ?? 0), 0) } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "b60583f9-c430-450c-878a-69e2d15006a1",
+      "name": "Summarize"
+    },
+    {
+      "parameters": {
+        "content": "**Weekly pipeline report**\nEvery Monday 08:00 counts opportunities and value per stage. Connect the last node to Slack, email or Sheets.",
+        "width": 520,
+        "height": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ],
+      "id": "8458119b-dd12-4a69-a3e2-5665097b1149",
+      "name": "Notes"
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Get Pipelines",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Pipelines": {
+      "main": [
+        [
+          {
+            "node": "Get Stages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Stages": {
+      "main": [
+        [
+          {
+            "node": "Get Opportunities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Opportunities": {
+      "main": [
+        [
+          {
+            "node": "Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

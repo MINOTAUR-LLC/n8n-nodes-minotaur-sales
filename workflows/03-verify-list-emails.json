@@ -1,0 +1,132 @@
+{
+  "name": "Minotaur: verify the emails of a list",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "38bbcf92-6f95-41bd-a1f9-5f72c4609a58",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { name: 'My list' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "b6a81d55-e3a3-4991-8f26-3b83c39784ea",
+      "name": "List name"
+    },
+    {
+      "parameters": {
+        "resource": "list",
+        "operation": "getMany",
+        "returnAll": false,
+        "limit": 10,
+        "name": "={{ $('List name').first().json.name }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "66e93a5d-07ad-48b5-9acd-54fc30958ca6",
+      "name": "Find List",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "list",
+        "operation": "verifyContacts",
+        "id": "={{ $('Find List').first().json.id }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "id": "c73c55fc-96fc-45d3-87de-85e9973049ba",
+      "name": "Verify Contacts",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "content": "**Verify list emails**\nSet the list name in \"List name\". Starts email verification for the pending contacts of the list.\n⚠ This **consumes credits**.",
+        "width": 520,
+        "height": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ],
+      "id": "b5b38c50-99d1-4d23-bdbd-5d062ad3abcf",
+      "name": "Notes"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "List name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List name": {
+      "main": [
+        [
+          {
+            "node": "Find List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find List": {
+      "main": [
+        [
+          {
+            "node": "Verify Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

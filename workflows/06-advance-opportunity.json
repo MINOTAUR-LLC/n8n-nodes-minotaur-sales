@@ -1,0 +1,202 @@
+{
+  "name": "Minotaur: advance an opportunity and leave a note",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "minotaur-advance",
+        "responseMode": "lastNode"
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8fe04c6d-7993-4c81-ae42-c5042a5a8af1",
+      "name": "Webhook",
+      "webhookId": "04d6623a-d516-41bb-a41e-bf4f79b0a40b"
+    },
+    {
+      "parameters": {
+        "resource": "pipeline",
+        "operation": "getMany"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "id": "6b9d7315-16fb-4f0d-b00b-d4ba552b7cb3",
+      "name": "Get Pipelines",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "pipeline",
+        "operation": "listStages",
+        "pipeline_id": "={{ $('Get Pipelines').first().json.id }}",
+        "returnAll": false,
+        "limit": 10
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "145d7809-d327-4bc7-b877-012499d14f7b",
+      "name": "Get Stages",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $('Webhook').first().json.body;\nconst stage = $input.all().map((i) => i.json).find((s) => s.name.toLowerCase() === body.stage_name.toLowerCase());\nif (!stage) { throw new Error('Stage not found: ' + body.stage_name); }\nreturn [{ json: { stage_id: stage.id } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "id": "cc9bb1aa-f955-4281-8bf2-565a0ca5be57",
+      "name": "Pick Stage"
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "changeStage",
+        "id": "={{ $('Webhook').first().json.body.opportunity_id }}",
+        "stage_id": "={{ $('Pick Stage').first().json.stage_id }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "05604287-f77d-4462-968e-758834db7dd4",
+      "name": "Change Stage",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "note",
+        "operation": "create",
+        "fields": "={{ JSON.stringify({ title: 'Stage changed', entity: 'OPPORTUNITY', entity_id: $('Webhook').first().json.body.opportunity_id, content: $('Webhook').first().json.body.comment }) }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        0
+      ],
+      "id": "828216d0-5dd1-4fa6-9faa-eb473f9c1075",
+      "name": "Add Note",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "content": "**Advance an opportunity**\nPOST `/webhook/minotaur-advance` with `opportunity_id`, `stage_name`, `comment`.\nMoves the opportunity to the stage and records the comment as a note.",
+        "width": 520,
+        "height": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ],
+      "id": "98665d16-ef24-41c7-8ddb-e75dc7e8d902",
+      "name": "Notes"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get Pipelines",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Pipelines": {
+      "main": [
+        [
+          {
+            "node": "Get Stages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Stages": {
+      "main": [
+        [
+          {
+            "node": "Pick Stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Stage": {
+      "main": [
+        [
+          {
+            "node": "Change Stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Change Stage": {
+      "main": [
+        [
+          {
+            "node": "Add Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
