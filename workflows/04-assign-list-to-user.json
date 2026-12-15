@@ -1,0 +1,247 @@
+{
+  "name": "Minotaur: assign the contacts of a list to a user",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b4d625f1-0edc-4eaa-a20e-a88f642e389d",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { list_name: 'My list', user_email: 'owner@example.com' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "fe5dc5f4-6d91-452b-90bd-865b1b74c468",
+      "name": "Settings"
+    },
+    {
+      "parameters": {
+        "resource": "list",
+        "operation": "getMany",
+        "returnAll": false,
+        "limit": 10,
+        "name": "={{ $('Settings').first().json.list_name }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "e81131d1-4fb1-481a-853b-da5c07ad2585",
+      "name": "Find List",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "user",
+        "operation": "getMany",
+        "excludeSelf": false
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "id": "4fdfd5c2-c37b-4198-8986-0351d8f15d08",
+      "name": "Get Users",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const email = $('Settings').first().json.user_email.toLowerCase();\nconst user = $input.all().map((i) => i.json).find((u) => (u.email ?? '').toLowerCase() === email);\nif (!user) { throw new Error('User not found: ' + email); }\nreturn [{ json: { user_id: user.id } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "54db4ebc-369c-4194-83b0-08fd77953e5f",
+      "name": "Pick User"
+    },
+    {
+      "parameters": {
+        "resource": "list",
+        "operation": "getContacts",
+        "id": "={{ $('Find List').first().json.id }}",
+        "returnAll": true,
+        "additionalFilters": "{}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        0
+      ],
+      "id": "52fbbd7f-8bc8-449c-805d-0ba914cc3434",
+      "name": "List Contacts",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { ids: $input.all().map((i) => i.json.contact_id).slice(0, 500).join(',') } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        0
+      ],
+      "id": "ec535897-b1bf-4a3e-a647-2a1c69ef26ee",
+      "name": "Contact IDs"
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "bulkAssign",
+        "contact_ids": "={{ $('Contact IDs').first().json.ids }}",
+        "assigned_to": "={{ $('Pick User').first().json.user_id }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        1820,
+        0
+      ],
+      "id": "d36cac6e-c058-494c-a67d-8eb92aa411a7",
+      "name": "Assign Contacts",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "content": "**Assign a list**\nSet \"List name\" and \"User email\". Reassigns up to 500 contacts of the list to that user.",
+        "width": 520,
+        "height": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ],
+      "id": "1cabc969-a965-455c-b4e7-fe4e60782d92",
+      "name": "Notes"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Find List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find List": {
+      "main": [
+        [
+          {
+            "node": "Get Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Users": {
+      "main": [
+        [
+          {
+            "node": "Pick User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick User": {
+      "main": [
+        [
+          {
+            "node": "List Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Contacts": {
+      "main": [
+        [
+          {
+            "node": "Contact IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact IDs": {
+      "main": [
+        [
+          {
+            "node": "Assign Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

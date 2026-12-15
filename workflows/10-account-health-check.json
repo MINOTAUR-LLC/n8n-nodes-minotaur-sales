@@ -1,0 +1,162 @@
+{
+  "name": "Minotaur: account health check",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "76bc8fe9-d34b-45de-9d9c-0ca083107eb3",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "resource": "customer",
+        "operation": "getSummary"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "id": "d846e064-a4cb-491a-a302-abbc1a49ab46",
+      "name": "Customer Summary",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "metadata",
+        "additionalFilters": "{}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "f7d30c59-241f-44b3-834c-88e51b981597",
+      "name": "Contact Metadata",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "company",
+        "operation": "metadata",
+        "additionalFilters": "{}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "id": "76d7f18d-4507-47c0-936f-3f506110df90",
+      "name": "Company Metadata",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: {\n  summary: $('Customer Summary').first().json,\n  contacts: $('Contact Metadata').first().json,\n  companies: $('Company Metadata').first().json,\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "87e27482-b8b4-4870-8fd0-1deb82310c8f",
+      "name": "Report"
+    },
+    {
+      "parameters": {
+        "content": "**Account health**\nCollects the account summary and the contact and company totals. Schedule it or connect the output to a report.",
+        "width": 520,
+        "height": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ],
+      "id": "94889c96-8fec-40fb-af8a-803e60d3cb79",
+      "name": "Notes"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Customer Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Summary": {
+      "main": [
+        [
+          {
+            "node": "Contact Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact Metadata": {
+      "main": [
+        [
+          {
+            "node": "Company Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Metadata": {
+      "main": [
+        [
+          {
+            "node": "Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

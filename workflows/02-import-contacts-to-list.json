@@ -1,0 +1,166 @@
+{
+  "name": "Minotaur: import contacts into a list",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1a7e0074-275b-47b1-b0ab-7d5e1cbf1868",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { list_name: 'Imported ' + $now.toFormat('yyyy-LL-dd HH:mm'), contacts: [\n  { first_name: 'Ana', last_name: 'Lopez', work_email: 'ana.lopez@example.com', job_title: 'CEO' },\n  { first_name: 'Luis', last_name: 'Perez', work_email: 'luis.perez@example.com', job_title: 'CTO' },\n] } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "f7780a42-129a-4ccd-a75c-032a205cee0c",
+      "name": "Contacts to import"
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "bulkUpsert",
+        "contacts": "={{ JSON.stringify($('Contacts to import').first().json.contacts) }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "054e0506-ccf4-4059-8675-6b8160fd5094",
+      "name": "Upsert Contacts",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "list",
+        "operation": "create",
+        "name": "={{ $('Contacts to import').first().json.list_name }}",
+        "visibility": "PRIVATE",
+        "additionalFields": "{}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "id": "ab808302-6200-4d20-b9bb-0185429fd4a1",
+      "name": "Create List",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "list",
+        "operation": "addContacts",
+        "list_id": "={{ $('Create List').first().json.id }}",
+        "contact_ids": "={{ $('Upsert Contacts').first().json.results.map((r) => r.id).join(',') }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "884684ae-fc07-416e-a080-fb5ebaa43ab9",
+      "name": "Add Contacts to List",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "content": "**Import contacts**\nEdit the sample rows in \"Contacts to import\" (or replace the node with a CSV/Sheets source).\nUpserts by work email, creates a list and adds the contacts to it.",
+        "width": 520,
+        "height": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ],
+      "id": "9bbd8606-ad2f-419d-9794-e7b0f5f4d3f2",
+      "name": "Notes"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Contacts to import",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contacts to import": {
+      "main": [
+        [
+          {
+            "node": "Upsert Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Contacts": {
+      "main": [
+        [
+          {
+            "node": "Create List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create List": {
+      "main": [
+        [
+          {
+            "node": "Add Contacts to List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

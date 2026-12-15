@@ -1,0 +1,244 @@
+{
+  "name": "Minotaur: lead webhook to opportunity",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "minotaur-lead",
+        "responseMode": "lastNode"
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1a5c5428-961a-452b-bf7f-0788b8102970",
+      "name": "Webhook",
+      "webhookId": "40a14a1c-038e-49f8-a2e5-75c5e25f1b2a"
+    },
+    {
+      "parameters": {
+        "resource": "pipeline",
+        "operation": "getMany"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "id": "88f00b36-c269-4008-a4a6-b4100e8851bb",
+      "name": "Get Pipelines",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "pipeline",
+        "operation": "listStages",
+        "pipeline_id": "={{ $('Get Pipelines').first().json.id }}",
+        "returnAll": false,
+        "limit": 10
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "3e63ea6d-be9b-45ec-8a51-e6c8450cbb5e",
+      "name": "Get Stages",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "user",
+        "operation": "getMany",
+        "excludeSelf": false
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "id": "27377a92-dc1c-41c8-a005-8a5df3a70ec3",
+      "name": "Get Users",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "bulkUpsert",
+        "contacts": "={{ JSON.stringify([{ first_name: $('Webhook').first().json.body.first_name, last_name: $('Webhook').first().json.body.last_name, work_email: $('Webhook').first().json.body.email }]) }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "5ec6fbf4-115f-4e4a-a208-aa6a77d301c2",
+      "name": "Upsert Contact",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "create",
+        "body": "={{ JSON.stringify({ name: $('Webhook').first().json.body.deal_name, contacts_ids: [$('Upsert Contact').first().json.results[0].id], stage_id: $('Get Stages').first().json.id, user_id_assigned: $('Get Users').first().json.id, products: [], estimated_closing_date: DateTime.now().plus({ days: 30 }).toISO(), close_date: DateTime.now().plus({ days: 45 }).toISO(), priority: 'MEDIUM' }) }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        0
+      ],
+      "id": "54ae3ab5-f7e1-4283-a5e5-13bdec89e655",
+      "name": "Create Opportunity",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "note",
+        "operation": "create",
+        "fields": "={{ JSON.stringify({ title: 'Lead received', entity: 'CONTACT', entity_id: $('Upsert Contact').first().json.results[0].id, content: 'Created from webhook. Opportunity ' + $('Create Opportunity').first().json.data.id }) }}"
+      },
+      "type": "@minotaur_sales/n8n-nodes-minotaur-sales.minotaur",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        0
+      ],
+      "id": "de5447ff-5a0e-47fd-b73e-7e83bb2dfb8b",
+      "name": "Add Note",
+      "credentials": {
+        "minotaurApi": {
+          "id": "",
+          "name": "Minotaur API"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "content": "**Lead → contact + opportunity**\nPOST `/webhook/minotaur-lead` with `first_name`, `last_name`, `email`, `deal_name`.\nCreates (or updates by email) the contact, opens an opportunity in the first stage of the first pipeline, assigned to the first user, and leaves a note.",
+        "width": 520,
+        "height": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ],
+      "id": "98dedbe2-64a5-48d0-a085-0b19e9883c72",
+      "name": "Notes"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get Pipelines",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Pipelines": {
+      "main": [
+        [
+          {
+            "node": "Get Stages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Stages": {
+      "main": [
+        [
+          {
+            "node": "Get Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Users": {
+      "main": [
+        [
+          {
+            "node": "Upsert Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Contact": {
+      "main": [
+        [
+          {
+            "node": "Create Opportunity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Opportunity": {
+      "main": [
+        [
+          {
+            "node": "Add Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
